@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://5yhe8a0pu3j7"]
+
+[ext_resource type="Script" uid="uid://bq5m77quq7v8t" path="res://Dungeon/Platforms/SwitchToSceneLvl1.cs" id="1_io6gp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dx5a"]
+size = Vector2(42.5, 181)
+
+[node name="SwitchToSceneLvl1" type="Node2D" unique_id=1894371350]
+script = ExtResource("1_io6gp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1346859664]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=690405586]
+position = Vector2(2.25, 90.5)
+shape = SubResource("RectangleShape2D_3dx5a")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

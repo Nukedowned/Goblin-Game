@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://f8w5wqf6feou"
+path="res://.godot/imported/player side view right walking-Sheet.aseprite-12d77847792b60f503df239f2384fda7.res"
+
+[deps]
+
+source_file="res://Goblin (PC)/Player sprite/player side view right walking-Sheet.aseprite"
+dest_files=["res://.godot/imported/player side view right walking-Sheet.aseprite-12d77847792b60f503df239f2384fda7.res"]
+
+[params]
+

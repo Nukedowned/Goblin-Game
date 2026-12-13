@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://o01u8msowrbe"]
+
+[ext_resource type="PackedScene" uid="uid://00fw3v60cq8t" path="res://Dungeon/tutorial.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://bcprpc3wwh0jp" path="res://UI/Health Bar/HealthBar.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://gntq65vlssh7" path="res://UI/Pause/Pause.cs" id="3_r0du0"]
+[ext_resource type="Texture2D" uid="uid://cb1x42glxs8eg" path="res://UI/Pause/RippedPaper_Goblin.png" id="4_fos0i"]
+[ext_resource type="Texture2D" uid="uid://80vgtyqbpm8f" path="res://UI/Pause/TestTube_Goblin_.png" id="5_3dxm6"]
+[ext_resource type="Script" uid="uid://c32btywqaqwqy" path="res://Inventory.cs" id="6_3dxm6"]
+
+[node name="Main" type="Node2D" unique_id=924439247]
+
+[node name="WorldLayer" type="CanvasLayer" parent="." unique_id=292849087]
+follow_viewport_enabled = true
+
+[node name="Tutorial" parent="WorldLayer" unique_id=324984202 instance=ExtResource("1_glv2v")]
+
+[node name="UiLayer" type="CanvasLayer" parent="." unique_id=1278608606]
+
+[node name="Ui" parent="UiLayer" unique_id=609783095 instance=ExtResource("2_uu6xs")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+
+[node name="Pause" type="Node" parent="UiLayer" unique_id=1731693946]
+script = ExtResource("3_r0du0")
+
+[node name="Pause Panel" type="Panel" parent="UiLayer/Pause" unique_id=1057165669]
+visible = false
+offset_left = -1.0
+offset_right = 321.0
+offset_bottom = 179.0
+
+[node name="RippedPaperGoblin" type="Sprite2D" parent="UiLayer/Pause/Pause Panel" unique_id=1747401471]
+position = Vector2(160, 76)
+scale = Vector2(0.37530097, 0.18055557)
+texture = ExtResource("4_fos0i")
+
+[node name="Label" type="Label" parent="UiLayer/Pause/Pause Panel" unique_id=710259749]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 60.0
+offset_right = 213.0
+offset_bottom = 83.0
+text = "Game Paused"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UiLayer/Pause/Pause Panel" unique_id=821282557]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 84.0
+offset_right = 213.0
+offset_bottom = 124.0
+
+[node name="TestTubeGoblin" type="Sprite2D" parent="UiLayer/Pause/Pause Panel/VBoxContainer" unique_id=352241675]
+position = Vector2(53, 20)
+scale = Vector2(0.24444444, 0.24444444)
+texture = ExtResource("5_3dxm6")
+
+[node name="Resume" type="Button" parent="UiLayer/Pause/Pause Panel/VBoxContainer" unique_id=1792923451]
+process_mode = 3
+layout_mode = 2
+text = "Resume"
+
+[node name="Inventory" type="Node" parent="UiLayer" unique_id=1084345139]
+script = ExtResource("6_3dxm6")
+
+[node name="Inventory Panel" type="Panel" parent="UiLayer/Inventory" unique_id=743221867]
+process_mode = 3
+visible = false
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="RippedPaperGoblin" type="Sprite2D" parent="UiLayer/Inventory/Inventory Panel" unique_id=549111011]
+position = Vector2(160, 90)
+texture = ExtResource("4_fos0i")
+
+[node name="Label" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1581676765]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 19.0
+offset_right = 82.0
+offset_bottom = 50.0
+theme_type_variation = &"GraphFrameTitleLabel"
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_font_sizes/font_size = 18
+text = "Items"
+horizontal_alignment = 1
+
+[node name="Bones" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1518385174]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 53.0
+offset_right = 40.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+text = "bones"
+
+[node name="BonesCounter" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=373576752]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 53.0
+offset_right = 62.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="Broken Bones" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1159833035]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 62.0
+offset_right = 65.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+text = "broken bones"
+
+[node name="BrokenBonesCounter" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1600391086]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 62.0
+offset_right = 115.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="Caterpillar" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1910922249]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 82.0
+offset_right = 65.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+text = "caterpillar"
+
+[node name="CaterpillarCounter" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=727459793]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 82.0
+offset_right = 104.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="Mushroom" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1197312283]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 92.0
+offset_right = 65.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+text = "mushroom"
+
+[node name="MushroomCounter" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1489719886]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 91.0
+offset_right = 106.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="Pile of Bones" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=441370793]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 72.0
+offset_right = 65.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+text = "pile of bones"
+
+[node name="PileofBonesCounter" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1378553668]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 72.0
+offset_right = 111.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="Granny Requests" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=464192787]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 11.0
+offset_right = 299.0
+offset_bottom = 66.0
+theme_type_variation = &"GraphFrameTitleLabel"
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_font_sizes/font_size = 14
+text = "Granny 
+Requests"
+horizontal_alignment = 1
+
+[node name="Wool" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=1622152554]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 58.0
+offset_right = 263.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+text = "Wool"
+horizontal_alignment = 1
+
+[node name="WoolCounter" type="Label" parent="UiLayer/Inventory/Inventory Panel" unique_id=455350051]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 59.0
+offset_right = 296.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="UiLayer/Inventory/Inventory Panel" unique_id=1826816906]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 147.0
+offset_right = 317.0
+offset_bottom = 178.0
+text = "Continue"
+
+[connection signal="pressed" from="UiLayer/Pause/Pause Panel/VBoxContainer/Resume" to="UiLayer/Pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="UiLayer/Inventory/Inventory Panel/Button" to="UiLayer/Inventory" method="_on_button_pressed"]

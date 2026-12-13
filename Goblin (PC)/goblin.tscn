@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://lnmn558pcbfw"]
+
+[ext_resource type="Script" uid="uid://pleglukh18ju" path="res://Goblin (PC)/Goblin.cs" id="1_72y4h"]
+[ext_resource type="Texture2D" uid="uid://cn0alhx4ufysx" path="res://Goblin (PC)/Player sprite/playerside view right walk+jump-sheet.png" id="2_u7ail"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wq1bq"]
+radius = 7.0
+height = 28.0
+
+[sub_resource type="Animation" id="Animation_s06f3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goblin sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_tfjeo"]
+resource_name = "idle"
+length = 0.75
+loop_mode = 2
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goblin sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [9, 10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_qg8g2"]
+resource_name = "jump"
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goblin sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [4, 5, 6, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_46t3n"]
+resource_name = "slam"
+length = 1.1
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goblin sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45000002, 0.6, 0.75, 0.90000004, 1.0500001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [4, 5, 6, 7, 14, 15, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_bxwsi"]
+resource_name = "walk right"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goblin sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qg8g2"]
+_data = {
+&"RESET": SubResource("Animation_s06f3"),
+&"idle": SubResource("Animation_tfjeo"),
+&"jump": SubResource("Animation_qg8g2"),
+&"slam": SubResource("Animation_46t3n"),
+&"walk right": SubResource("Animation_bxwsi")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u7ail"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s06f3"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_qg8g2"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_tfjeo"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_bxwsi"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_46t3n"]
+animation = &"slam"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f82cu"]
+animation = &"walk right"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_euky8"]
+nodes/output/position = Vector2(820, 240)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_u7ail")
+nodes/Idle/position = Vector2(-200, 180)
+nodes/Jump/node = SubResource("AnimationNodeAnimation_s06f3")
+nodes/Jump/position = Vector2(120, 360)
+nodes/Slam/node = SubResource("AnimationNodeAnimation_46t3n")
+nodes/Slam/position = Vector2(420, 380)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_f82cu")
+nodes/Walk/position = Vector2(-200, 360)
+nodes/OneShotWalk/node = SubResource("AnimationNodeOneShot_bxwsi")
+nodes/OneShotWalk/position = Vector2(-20, 160)
+nodes/OneShotJump/node = SubResource("AnimationNodeOneShot_qg8g2")
+nodes/OneShotJump/position = Vector2(280, 180)
+nodes/OneShotSlam/node = SubResource("AnimationNodeOneShot_tfjeo")
+nodes/OneShotSlam/position = Vector2(560, 220)
+node_connections = [&"output", 0, &"OneShotSlam", &"OneShotWalk", 0, &"Idle", &"OneShotWalk", 1, &"Walk", &"OneShotJump", 0, &"OneShotWalk", &"OneShotJump", 1, &"Jump", &"OneShotSlam", 0, &"OneShotJump", &"OneShotSlam", 1, &"Slam"]
+
+[node name="Player" type="CharacterBody2D" unique_id=95599619]
+safe_margin = 2.0
+script = ExtResource("1_72y4h")
+Speed = 150.0
+JumpVelocity = -300.0
+Slam = 5.0
+
+[node name="Player" type="CollisionShape2D" parent="." unique_id=1007847763]
+position = Vector2(1, 0)
+shape = SubResource("CapsuleShape2D_wq1bq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=166266851]
+libraries/ = SubResource("AnimationLibrary_qg8g2")
+
+[node name="Goblin sprite" type="Sprite2D" parent="." unique_id=222907359]
+position = Vector2(2, 0)
+texture = ExtResource("2_u7ail")
+hframes = 17
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=203787739]
+limit_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+rotation_smoothing_enabled = true
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1851060617]
+tree_root = SubResource("AnimationNodeBlendTree_euky8")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShotWalk/active = false
+parameters/OneShotWalk/internal_active = false
+parameters/OneShotWalk/request = 0
+parameters/OneShotJump/active = false
+parameters/OneShotJump/internal_active = false
+parameters/OneShotJump/request = 0
+parameters/OneShotSlam/active = false
+parameters/OneShotSlam/internal_active = false
+parameters/OneShotSlam/request = 0

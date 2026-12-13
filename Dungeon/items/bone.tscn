@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c46a3sh8olqk4"]
+
+[ext_resource type="Texture2D" uid="uid://bsojllrhm5alp" path="res://Dungeon/items/png/bone.png" id="1_bohqe"]
+[ext_resource type="Script" uid="uid://cr2ow7u2vq5s6" path="res://Dungeon/items/Bone.cs" id="1_yn3fb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75lai"]
+radius = 7.0
+
+[node name="bone" type="Node2D" unique_id=1549403877]
+script = ExtResource("1_yn3fb")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1899268762]
+
+[node name="Bone" type="Sprite2D" parent="Area2D" unique_id=1942676661]
+texture_filter = 1
+texture = ExtResource("1_bohqe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1073884541]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_75lai")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

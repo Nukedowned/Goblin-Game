@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://be8yayf2e2uou"
+path="res://.godot/imported/player_side_view_right_side.aseprite-d381aec4f12c7184cedfa7e955d275aa.res"
+
+[deps]
+
+source_file="res://Goblin (PC)/Player sprite/player_side_view_right_side.aseprite"
+dest_files=["res://.godot/imported/player_side_view_right_side.aseprite-d381aec4f12c7184cedfa7e955d275aa.res"]
+
+[params]
+

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b8c7c1oxfwypd"]
+
+[ext_resource type="Script" uid="uid://dk4yeb05ty3qd" path="res://Dungeon/Platforms/Hole.cs" id="1_i0agy"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7pftq"]
+distance = 27.0
+
+[node name="Node2D" type="Node2D" unique_id=220150765]
+script = ExtResource("1_i0agy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1386751951]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1650477903]
+position = Vector2(90, 28)
+shape = SubResource("WorldBoundaryShape2D_7pftq")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

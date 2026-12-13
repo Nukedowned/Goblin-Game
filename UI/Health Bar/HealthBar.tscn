@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bcprpc3wwh0jp"]
+
+[ext_resource type="Script" uid="uid://b20jxp58ej4g0" path="res://UI/Health Bar/HealthBar.cs" id="1_2fwl4"]
+[ext_resource type="Texture2D" uid="uid://7vt2v2flntd7" path="res://UI/Health Bar/HP_Head.png" id="2_dajm1"]
+
+[node name="Health Bar" type="Control" unique_id=609783095]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2fwl4")
+
+[node name="Panel" type="Panel" parent="." unique_id=1996642680]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.034375
+anchor_top = -0.18888889
+anchor_right = -0.034375
+anchor_bottom = -0.18888889
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 101.0
+offset_bottom = 46.0
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1830520365]
+custom_maximum_size = Vector2(27, 26.9)
+layout_mode = 1
+offset_right = 0.7
+offset_bottom = 0.069
+
+[node name="TextureRect" type="TextureRect" parent="Panel/HBoxContainer" unique_id=463441374]
+layout_mode = 2
+texture = ExtResource("2_dajm1")
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/HBoxContainer" unique_id=1477059653]
+layout_mode = 2
+texture = ExtResource("2_dajm1")
+
+[node name="TextureRect3" type="TextureRect" parent="Panel/HBoxContainer" unique_id=609548542]
+layout_mode = 2
+texture = ExtResource("2_dajm1")
+
+[node name="TextureRect4" type="TextureRect" parent="Panel/HBoxContainer" unique_id=492720803]
+layout_mode = 2
+texture = ExtResource("2_dajm1")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b5315b1s2k0un"]
+
+[ext_resource type="Texture2D" uid="uid://c1lysde0id8yf" path="res://Dungeon/Enemies/Gegner bat.png" id="1_6ydcv"]
+
+[node name="Enemy_Bat" type="Node2D" unique_id=294973644]
+
+[node name="GegnerBat" type="Sprite2D" parent="." unique_id=1803316277]
+texture = ExtResource("1_6ydcv")
